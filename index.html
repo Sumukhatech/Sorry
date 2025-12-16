@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>WEBSITE</title>
+  
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      background: #ffd6e8; /* light pink */
+      height: 100vh;
+      font-family: 'Poppins', Arial, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Floating hearts */
+    .heart {
+      position: absolute;
+      font-size: 24px;
+      animation: float linear infinite;
+      opacity: 0.8;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    @keyframes float {
+      0% { transform: translate(0, 0); opacity: 0; }
+      10% { opacity: 1; }
+      100% { transform: translate(var(--x), -100vh); opacity: 0; }
+    }
+
+    /* Center box */
+    .box {
+      background: rgba(255, 255, 255, 0.9);
+      padding: 30px 40px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+      max-width: 400px;
+      z-index: 10;
+    }
+
+    .box h1 {
+      margin: 0 0 10px;
+      font-size: 26px;
+      color: #ff4f8b;
+    }
+
+    .box p {
+      font-size: 16px;
+      color: #555;
+      margin-bottom: 25px;
+    }
+
+    /* Buttons */
+    .buttons {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 12px 0;
+      border-radius: 25px;
+      border: none;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn:active {
+      transform: scale(0.95);
+    }
+
+    .yes {
+      background: #4caf50;
+      color: white;
+      box-shadow: 0 5px 15px rgba(76,175,80,0.4);
+    }
+
+    .no {
+      background: #f44336;
+      color: white;
+      box-shadow: 0 5px 15px rgba(244,67,54,0.4);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="box">
+    <h1>Hello 💗</h1>
+    
+    <div class="buttons">
+      <button class="btn yes" onclick="yesClick()">Hello 💚</button>
+      <button class="btn no" onclick="noClick()">No hello ❤️</button>
+    </div>
+  </div>
+
+<script>
+  const hearts = ["❤️","💗","💖","💘","💕"];
+
+  function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerText = hearts[Math.floor(Math.random() * hearts.length)];
+
+    const size = Math.random() * 20 + 20;
+    heart.style.fontSize = size + "px";
+    heart.style.left = Math.random() * window.innerWidth + "px";
+    heart.style.bottom = "-40px";
+
+    const duration = Math.random() * 5 + 5;
+    const drift = (Math.random() - 0.5) * 200 + "px";
+
+    heart.style.animationDuration = duration + "s";
+    heart.style.setProperty("--x", drift);
+
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), duration * 1000);
+  }
+
+  setInterval(createHeart, 300);
+
+function yesClick() {
+    window.location.href = "page1.html";
+  }
+
+  function noClick() {
+    window.location.href = "page1.html";
+  }
+</script>
+
+</body>
+</html>

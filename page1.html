@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Message</title>
+<script async src="https://tenor.com/embed.js"></script>
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    background: #ffd6e8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Poppins', Arial, sans-serif;
+  }
+
+  /* Message Box */
+  .message-box {
+    background: rgba(255,255,255,0.92);
+    padding: 30px 40px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    max-width: 400px;
+    z-index: 10;
+  }
+
+  .message-box h1 {
+    color: #ff4f8b;
+    margin-bottom: 10px;
+  }
+
+  .message-box p {
+    color: #555;
+    font-size: 16px;
+  }
+
+  /* Hearts */
+  .heart {
+    position: absolute;
+    font-size: 22px;
+    animation: float linear infinite;
+    pointer-events: none;
+    opacity: 0.8;
+  }
+
+  @keyframes float {
+    from {
+      transform: translateY(0) translateX(0);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(-100vh) translateX(var(--x));
+      opacity: 1;
+    }
+  }
+  .btns {
+  display: flex;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.btn {
+  flex: 1;
+  padding: 12px 0;
+  border-radius: 25px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.yes {
+  background: #4caf50;
+  color: white;
+}
+
+.no {
+  background: #f44336;
+  color: white;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="message-box">
+ <div class="tenor-gif-embed"
+     data-postid="26865247"
+     data-share-method="host"
+     data-aspect-ratio="1"
+     data-width="150px">
+ </div>
+ <p>Do you love me  🌸</p>
+
+  <div class="btns">
+    <button class="btn yes" onclick="goYes()">Yes 💚</button>
+    <button class="btn no" onclick="goNo()">No ❤️</button>
+  </div>
+</div>
+
+<script>
+  const hearts = ["❤️","💗","💖","💕","💘"];
+
+  function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerText = hearts[Math.floor(Math.random() * hearts.length)];
+
+    heart.style.left = Math.random() * window.innerWidth + "px";
+    heart.style.bottom = "-30px";
+    heart.style.fontSize = (Math.random() * 20 + 18) + "px";
+    heart.style.animationDuration = (Math.random() * 5 + 5) + "s";
+    heart.style.setProperty("--x", (Math.random() - 0.5) * 200 + "px");
+
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 10000);
+  }
+
+  setInterval(createHeart, 300);
+</script>
+<script>
+  function goYes() {
+    window.location.href = "page2.html";
+  }
+
+  function goNo() {
+    window.location.href = "game.html";
+  }
+</script>
+
+</body>
+</html>

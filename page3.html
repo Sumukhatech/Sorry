@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Page 3 Gallery</title>
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    background: #ffe4e6; /* light pink background */
+    font-family: 'Arial', sans-serif;
+    overflow-x: hidden;
+  }
+
+  .gallery {
+    column-count: 4;
+    column-gap: 1rem;
+    padding: 1rem;
+  }
+
+  @media (max-width: 1200px) {
+    .gallery { column-count: 3; }
+  }
+
+  @media (max-width: 800px) {
+    .gallery { column-count: 2; }
+  }
+
+  @media (max-width: 500px) {
+    .gallery { column-count: 1; }
+  }
+
+  .gallery-item {
+    display: inline-block;
+    margin: 0 0 1rem;
+    width: 100%;
+    position: relative;
+    cursor: pointer;
+    transition: transform 0.3s ease, filter 0.3s ease;
+  }
+
+  .gallery-item img {
+    width: 100%;
+    display: block;
+    border-radius: 10px;
+    object-fit: cover;
+  }
+
+  .gallery-item:hover {
+    transform: scale(1.03);
+    filter: brightness(1.1);
+  }
+
+  /* Floating hearts animation */
+  .heart {
+    position: fixed;
+    font-size: 24px;
+    color: #ff4da6;
+    pointer-events: none;
+    animation: floatUp linear infinite;
+  }
+
+  @keyframes floatUp {
+    0% { transform: translateY(0) scale(1); opacity: 1; }
+    100% { transform: translateY(-100vh) scale(1.5); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="gallery" id="gallery"></div>
+
+<script>
+  // List of images
+  const images = [
+    "Images/IMG_20250629_220256_874.jpg",
+    "Images/IMG_20250629_220245_217.jpg",
+    "Images/IMG_20250629_220241_285.jpg",
+    "Images/IMG_20250629_220229_773.jpg",
+    "Images/IMG_20250629_220237_754.jpg",
+    "Images/IMG_20250629_220234_607.jpg",
+    "Images/IMG_20250629_220231_542.jpg",
+    "Images/IMG_20250629_220248_447.jpg",
+    "Images/IMG_20250629_220258_891.jpg",
+    "Images/IMG_20250629_220304_305.jpg",
+    "Images/IMG_20250629_220447_014.jpg",
+    "Images/IMG_20250629_220445_498.jpg",
+    "Images/IMG_20250629_220358_081.jpg",
+    "Images/IMG_20250629_220501_823.jpg",
+    "Images/IMG_20250629_220341_394.jpg",
+    "Images/IMG_20250629_220351_553.jpg",
+    "Images/IMG_20250629_220354_518.jpg",
+    "Images/IMG_20250629_220402_211.jpg",
+    "Images/IMG_20250629_220343_175.jpg",
+    "Images/IMG_20250629_220344_608.jpg",
+    "Images/IMG-20251130-WA0015.jpg",
+    "Images/IMG-20251130-WA0016.jpg",
+    "Images/IMG-20251130-WA0018.jpg",
+    "Images/IMG-20251130-WA0017.jpg"
+  ];
+
+  const gallery = document.getElementById("gallery");
+
+  // Random heights for dynamic layout
+  images.forEach(src => {
+    const div = document.createElement("div");
+    div.className = "gallery-item";
+    const img = document.createElement("img");
+    img.src = src;
+    // Random height between 200px and 400px for variety
+    img.style.height = `${Math.floor(Math.random() * 200) + 200}px`;
+    div.appendChild(img);
+    gallery.appendChild(div);
+  });
+
+  // Floating hearts
+  function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * window.innerWidth + "px";
+    heart.style.fontSize = (Math.random() * 24 + 12) + "px";
+    heart.style.animationDuration = (Math.random() * 5 + 5) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+      heart.remove();
+    }, 10000);
+  }
+
+  setInterval(createHeart, 500); // spawn hearts every 0.5s
+</script>
+
+</body>
+</html>
+
+
+
